@@ -65,16 +65,24 @@ public class EventController {
         return event;
     }
 
-    public void editEvent(Club club, String eventId, String title, LocalDateTime dateTime, String location, int capacity) {
-        Event event = leaderEvent(club, eventId);
+    public boolean editEvent(Club club, String eventId, String title, LocalDateTime dateTime, String location, int capacity) {
+        Event event = upcomingLeaderEvent(club, eventId);
+        if (event == null) {
+            return false;
+        }
         event.update(title, dateTime, location, capacity);
         store.save();
+        return true;   
     }
 
-    public void cancelEvent(Club club, String eventId) {
-        leaderEvent(club, eventId);
+    public boolean cancelEvent(Club club, String eventId) {
+        Event event = upcomingLeaderEvent(club, eventId);
+        if (event == null) {
+            return false;
+        }
         club.removeEvent(eventId);
         store.save();
+        return true;
     }
 
     public boolean cancelRegistration(Student student, String eventId) {
@@ -92,5 +100,19 @@ public class EventController {
             throw new IllegalArgumentException("Choose an upcoming event in this club.");
         }
         return event;
+    }
+
+    private Event upcomingLeaderEvent(Club club, String eventId) {
+        auth.checkLeader(club);
+        Event event = club.getEvent(eventId);
+        if (event == null
+                || !event.getDateTime().isAfter(LocalDateTime.now())) {
+            return null;
+        }
+        return event;
+    }
+    
+    String getHostName(Event event) {
+        return hostClub(event).getName();
     }
 }

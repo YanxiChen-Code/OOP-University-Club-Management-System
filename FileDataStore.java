@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -11,7 +12,7 @@ import java.util.List;
 public class FileDataStore implements DataStore {
     private final Path file = Path.of("data", "clubs.dat");
     private final List<Club> clubs = new ArrayList<>();
-    private final List<Student> students = new ArrayList<>();
+    private final List<Student> students = List.of(new Student("AC101", "Alex"), new Student("BB102", "Bob"), new Student("KT103", "Kate"), new Student("HA104", "Henry"));
     
     @Override
     public Student findStudent(String studentId) {
@@ -102,6 +103,8 @@ public class FileDataStore implements DataStore {
     public void load() {
         clubs.clear();
         if (Files.notExists(file)) {
+            createSampleClubs();
+            save();
             return;
         }
         try (DataInputStream in = new DataInputStream(Files.newInputStream(file))) {
@@ -147,5 +150,19 @@ public class FileDataStore implements DataStore {
             club.addEvent(event);
         }
         return club;
+    }
+
+    //Use for testing
+    private void createSampleClubs() {
+        Club coding = new Club("1", "Coding Club", "Build small programs together.", "Technology");
+        coding.addMember(findStudent("AC101")).setRole(Role.LEADER);
+        LocalDateTime nextWeek = LocalDate.now().plusWeeks(1).atTime(17, 0);
+        coding.addEvent(new Event("Coding Conversation", nextWeek, "Lab 2", 2));
+
+        Club culture = new Club("2", "Chinese Art Club", "Watch and discuss Chinese art culture.", "Arts");
+        culture.addMember(findStudent("BB102")).setRole(Role.LEADER);
+        culture.addMember(findStudent("AC101"));
+        clubs.add(coding);
+        clubs.add(culture);
     }
 }
