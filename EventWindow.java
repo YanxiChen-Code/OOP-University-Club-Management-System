@@ -12,7 +12,7 @@ import javax.swing.*;
 public final class EventWindow extends AppWindow {
     private static final DateTimeFormatter FORMAT = DateTimeFormatter.ofPattern("uuuu-MM-dd HH:mm")
             .withResolverStyle(ResolverStyle.STRICT);
-    private final EventController controller = new EventController(LoginWindow.store, LoginWindow.auth);
+    private final EventController controller = new EventController(App.store, App.auth);
     private final JList<String> eventList = new JList<>();
     private List<Event> events;
     private Club managedClub;
@@ -28,17 +28,17 @@ public final class EventWindow extends AppWindow {
         managedClub = null;
         heading.setText("My upcoming events");
         toolbar.removeAll();
-        toolbar.add(button("Back to clubs", LoginWindow::backToClubs));
+        toolbar.add(button("Back to clubs", App::backToClubs));
         toolbar.add(eventButton("Register", event -> register(event.getEventId())));
         toolbar.add(eventButton("Cancel registration", event -> cancelRegistration(event.getEventId())));
         refresh();
     }
 
     public void openClubEvents(String clubId) {
-        managedClub = LoginWindow.store.findClub(clubId);
+        managedClub = App.store.findClub(clubId);
         heading.setText(managedClub.getName() + " events");
         toolbar.removeAll();
-        toolbar.add(button("Back to clubs", LoginWindow::backToClubs));
+        toolbar.add(button("Back to clubs", App::backToClubs));
         toolbar.add(button("Create event", () -> eventForm(null)));
         toolbar.add(eventButton("Edit event", this::eventForm));
         toolbar.add(eventButton("Cancel event", event -> {

@@ -5,7 +5,7 @@ import javax.swing.*;
 
 @SuppressWarnings("serial")
 public final class ClubWindow extends AppWindow {
-    private final ClubController controller = new ClubController(LoginWindow.store, LoginWindow.auth);
+    private final ClubController controller = new ClubController(App.store, App.auth);
     private final JTextField keyword = new JTextField(18);
     private final JList<String> clubList = new JList<>();
     private List<Club> displayedClubs;
@@ -52,7 +52,7 @@ public final class ClubWindow extends AppWindow {
         actions.add(button("My upcoming events", () -> {
             EventWindow window = new EventWindow(student);
             window.viewUpcomingEvents();
-            LoginWindow.showScreen(window);
+            App.showScreen(window);
         }));
         actions.add(editButton);
         actions.add(membersButton);
@@ -97,7 +97,7 @@ public final class ClubWindow extends AppWindow {
         boolean member = selected != null && selected.isMember(student);
         joinButton.setEnabled(selected != null && !member);
         leaveButton.setEnabled(member);
-        boolean canManage = LoginWindow.auth.isLeaderOf(student, selected);
+        boolean canManage = App.auth.isLeaderOf(student, selected);
         editButton.setEnabled(canManage);
         membersButton.setEnabled(canManage);
         eventsButton.setEnabled(canManage);
@@ -197,6 +197,6 @@ public final class ClubWindow extends AppWindow {
     private void manageEvents() {
         EventWindow window = new EventWindow(student);
         window.openClubEvents(selected.getClubId());
-        LoginWindow.showScreen(window);
+        App.showScreen(window);
     }
 }
