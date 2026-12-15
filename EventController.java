@@ -93,20 +93,10 @@ public class EventController {
         return true;
     }
 
-    private Event leaderEvent(Club club, String eventId) {
-        auth.checkLeader(club);
-        Event event = club.getEvent(eventId);
-        if (event == null || !event.getDateTime().isAfter(LocalDateTime.now())) {
-            throw new IllegalArgumentException("Choose an upcoming event in this club.");
-        }
-        return event;
-    }
-
     private Event upcomingLeaderEvent(Club club, String eventId) {
         auth.checkLeader(club);
         Event event = club.getEvent(eventId);
-        if (event == null
-                || !event.getDateTime().isAfter(LocalDateTime.now())) {
+        if (event == null|| !event.getDateTime().isAfter(LocalDateTime.now())) {
             return null;
         }
         return event;
