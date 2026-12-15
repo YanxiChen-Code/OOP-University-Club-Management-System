@@ -13,10 +13,6 @@ public class EventController {
         this.auth = auth;
     }
 
-    Club getManagedClub() { 
-        return managedClub; 
-    }
-
     public List<Event> getUpcomingEvents(Student student) {
         List<Event> events = new ArrayList<>();
         for (Club club : store.getClubsOf(student)) {
