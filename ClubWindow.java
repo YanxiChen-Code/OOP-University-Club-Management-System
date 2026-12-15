@@ -50,6 +50,14 @@ public final class ClubWindow extends AppWindow {
         actions.add(joinButton);
         actions.add(leaveButton);
         actions.add(button("My upcoming events", () -> {
+            boolean member = false;
+            for (Club club : controller.getAllClubs()) {
+                if (club.isMember(student)) member = true;
+            }
+            if (!member) {
+                showMessage("Only club members can view upcoming events.");
+                return;
+            }
             EventWindow window = new EventWindow(student);
             window.viewUpcomingEvents();
             App.showScreen(window);
